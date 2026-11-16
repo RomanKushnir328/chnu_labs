@@ -3,8 +3,7 @@
 
 #include <string_view>
 #include <span>
-#include <vector>
 
-void fill_in_and_process_int_array(std::string_view, std::span<float>);
+void fill_in_and_process_int_array(std::string_view, std::span<int>);
 
 #endif
