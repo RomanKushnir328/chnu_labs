@@ -87,7 +87,7 @@ double get_fract_part(double value)
     return frac_part;
 }
 
-void print_int_array(std::string_view name, std::span<const int> array)
+void print_int_array(std::string_view name, std::span<int> array)
 {
     std::cout << MSG_ARRAY_ELEMENTS_PREFIX << name << MSG_PROMPT_SUFFIX;
     for (const auto &element : array)
@@ -129,8 +129,6 @@ void fill_in_and_process_int_array(std::string_view array_name, std::span<int> a
     std::vector<int> filtered_vect;
 
     fill_in_int_array(array_name, array);
-
-    system("clear");
 
     print_int_array(array_name, array);
 

@@ -1,7 +1,9 @@
 # ninja log v7
-1	294	1793099012626978953	CMakeFiles/131a_kushnir_roman_lab3_app.dir/main.cpp.o	245e59058724168e
-1	399	1793099012628048354	CMakeFiles/131a_kushnir_roman_lab3_app.dir/intarray.cpp.o	859d96d63fafffb8
-399	463	1793099013025897880	131a_kushnir_roman_lab3_app	7a575a1a25439a12
+1	530	1795520477230803323	CMakeFiles/131a_kushnir_roman_lab3_app.dir/main.cpp.o	245e59058724168e
+2	699	1795520438003065706	CMakeFiles/131a_kushnir_roman_lab3_app.dir/intarray.cpp.o	859d96d63fafffb8
+699	802	1795520438701671236	131a_kushnir_roman_lab3_app	7a575a1a25439a12
 8	321	1793098684251980206	CMakeFiles/131_lab3_example_pp.dir/main.cpp.o	8cc43d6b194ab48c
 9	417	1793098684252980206	CMakeFiles/131_lab3_example_pp.dir/intarray.cpp.o	a321652391d4d049
 417	478	1793098684661941761	131_lab3_example_pp	440f7f0b40701df9
+1	718	1795520494291222286	CMakeFiles/131a_kushnir_roman_lab3_app.dir/intarray.cpp.o	859d96d63fafffb8
+718	826	1795520495008141050	131a_kushnir_roman_lab3_app	7a575a1a25439a12

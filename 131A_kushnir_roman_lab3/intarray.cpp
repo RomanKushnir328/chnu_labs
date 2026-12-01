@@ -1,10 +1,63 @@
 #include "intarray.h"
 #include <string>
-#include <string_view>
 #include <iostream>
 #include <cmath>
 #include <limits>
 #include <cctype>
+
+const std::string MSG_PROGRAM_THRESHOLD_VAL = "\nВведіть необхідне порогове значення для масиву ";
+const std::string ERROR_MESSAGE_REPEAT_INPUT = "Помилка!!! Введено некоректне значення. Спробуйте ще раз.\n";
+
+bool is_buffer_clean()
+{
+    std::string tail;
+    std::getline(std::cin, tail);
+
+    for (char ch : tail)
+    {
+        if (!std::isspace(static_cast<unsigned char>(ch)))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void clear_input_stream()
+{
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+int get_valid_number(std::string_view prompt)
+{
+    int value;
+    while (true)
+    {
+        std::cout << prompt;
+
+        if (std::cin >> value)
+        {
+            if (is_buffer_clean())
+            {
+                return value;
+            }
+            std::cout << ERROR_MESSAGE_REPEAT_INPUT;
+        }
+        else
+        {
+            std::cout << ERROR_MESSAGE_REPEAT_INPUT;
+            clear_input_stream();
+        }
+    }
+}
+
+double get_fract_part(double value)
+{
+    double int_part;
+    double frac_part = std::modf(value, &int_part);
+    return frac_part;
+}
 
 void fill_in_int_array(std::string_view array_name, int *array, int array_size)
 {
@@ -17,13 +70,6 @@ void fill_in_int_array(std::string_view array_name, int *array, int array_size)
         *arr_element_pointer = get_valid_number("Введіть значення елемента #" + std::to_string(index));
     }
 
-}
-
-double get_fract_part(double value)
-{
-    double int_part;
-    double frac_part = std::modf(value, &int_part);
-    return frac_part;
 }
 
 void process_int_array(std::string_view array_name, const int *array, int array_size, int min_required_score)
@@ -65,52 +111,6 @@ void process_int_array(std::string_view array_name, const int *array, int array_
         std::cout << "Різниця індексів максимального і мінімального " << max_val_index - min_val_index << "\n";
     }
 }
-
-void clear_input_stream()
-{
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-}
-
-bool is_buffer_clean()
-{
-    std::string tail;
-    std::getline(std::cin, tail);
-
-    for (char ch : tail)
-    {
-        if (!std::isspace(static_cast<unsigned char>(ch)))
-        {
-            return false;
-        }
-    }
-    return true;
-}
-
-int get_valid_number(std::string_view prompt)
-{
-    int value;
-    while (true)
-    {
-        std::cout << prompt;
-
-        if (std::cin >> value)
-        {
-            if (is_buffer_clean())
-            {
-                return value;
-            }
-            std::cout << ERROR_MESSAGE_REPEAT_INPUT;
-        }
-        else
-        {
-            std::cout << ERROR_MESSAGE_REPEAT_INPUT;
-            clear_input_stream();
-        }
-    }
-}
-
-
 
 void fill_in_and_process_int_array(std::string_view array_name, int *array, int array_size) {
     int threshold_value;
