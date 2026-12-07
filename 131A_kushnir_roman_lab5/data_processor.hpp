@@ -1,11 +1,12 @@
-#ifndef DATA_PROCESSOR_HPP
-#define DATA_PROCESSOR_HPP
-
+#ifndef CPP_LAB5_DATA_PROCESSOR_HPP
+#define CPP_LAB5_DATA_PROCESSOR_HPP
+ 
+#include <string_view>
 #include <vector>
-
-namespace labwork
-{
-    void processTemperatureData(const std::vector<float> &initialData);
+ 
+namespace temperature_lab {
+    void process_temperature_data(std::string_view dataset_name, const std::vector<float>& initial_data);
 }
-
+ 
 #endif
+ 
